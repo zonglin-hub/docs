@@ -206,11 +206,11 @@ export vblank_mode=0
 export __GL_SYNC_TO_VBLANK=0
 ```
 
-| 环境变量 | 作用层面 | 能否解决死机 |
-|---|---|---|
-| `AMD_DEBUG=nodcc,nowc` | Mesa 用户空间调试选项，关闭颜色压缩/写入合并，可能降低性能 | **不能** |
-| `RADV_PERFTEST=aco,rt` | Vulkan 着色器编译器/光追实验选项 | **不能** |
-| `vblank_mode=0` / `__GL_SYNC_TO_VBLANK=0` | 禁用垂直同步 | **不能** |
+| 环境变量                                      | 作用层面                             | 能否解决死机 |
+| ----------------------------------------- | -------------------------------- | ------ |
+| `AMD_DEBUG=nodcc,nowc`                    | Mesa 用户空间调试选项，关闭颜色压缩/写入合并，可能降低性能 | **不能** |
+| `RADV_PERFTEST=aco,rt`                    | Vulkan 着色器编译器/光追实验选项             | **不能** |
+| `vblank_mode=0` / `__GL_SYNC_TO_VBLANK=0` | 禁用垂直同步                           | **不能** |
 
 **核心区别：**
 - **Overdrive** 是驱动底层硬件超频权限，是“病根”。
