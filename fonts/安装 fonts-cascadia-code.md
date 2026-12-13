@@ -105,3 +105,4 @@ sudo apt-get -y autoremove --purge fonts-cascadia-code
 
 在本教程中，我们将学习如何使用不同的包管理工具在 Ubuntu 22.04 上安装
 fonts-cascadia-code 包： apt 和 apt-get aptitude 。
+<!-- TODO: 文档太乱了，需要格式化 -->

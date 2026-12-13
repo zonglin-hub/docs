@@ -179,3 +179,5 @@ Logo by [@M70v](https://www.instagram.com/m70v.art/).
 ## License
 
 MIT
+
+<!-- TODO: 中文完善 -->

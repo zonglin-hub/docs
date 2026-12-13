@@ -74,3 +74,4 @@ Chrome、VSCode 和 Obsidian 这类基于 chromium 的软件的界面字体和 U
 *   在输出的信息中，找到 VS Code 的主进程命令。如果配置生效，你应该能看到包含
     `--enable-features=UseOzonePlatform --ozone-platform=wayland
     --enable-wayland-ime` 等字样的参数。
+<!-- TODO: 文档太乱了，需要格式化 -->

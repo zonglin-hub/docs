@@ -47,3 +47,5 @@ Proton 只影响“Windows 游戏怎么在 Linux 上启动”，不影响 Steam 
 另外，你的 AMD 核显在日志里显示为 `AMD Radeon Graphics (RADV RENOIR)`，这对
 Proton 是比较友好的，因为 DXVK/VKD3D 依赖 Vulkan，而 Mesa RADV 驱动对 Vulkan 支
 持不错。
+
+<!-- TODO: 「」导航路径替换 -->
