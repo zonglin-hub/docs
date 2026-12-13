@@ -74,9 +74,29 @@ Ubuntu 默认使用 IBus，需要将其切换到 Fcitx5，并正确设置环境�
    QT_IM_MODULE=fcitx
    ```
 
-3. __Wayland 特别说明__：Ubuntu 26.04 默认使用 Wayland。__不要__ 全局设置
-   `GTK_IM_MODULE=fcitx`，否则 GTK 应用的候选词窗口位置会错乱（“飘移”）。Wayland
-   下应依赖其原生的 text-input-v3 协议。
+    > [!NOTE] 
+    >
+    > 使用Wayland。__不要__ 全局设置 `GTK_IM_MODULE=fcitx` ，否则 GTK 应用的候选
+    > 词窗口位置会错乱（“飘移”）。Wayland下应依赖其原生的 <u>text-input-v3</u>协
+    > 议。
+
+    > [!TIP] 
+    >
+    > /etc/environment 只支持简单的 KEY=VALUE 格式系统的 PAM 模块会在你下次登录
+    > 时重新读取 /etc/environment 并注入到整个会话环境中。只需注销当前用户再重新
+    > 登录即可。
+
+    > [!TIP] 
+    >
+    > PAM 是 Linux 上负责“认证和会话初始化”的插件式框架；/etc/environment 之所以
+    > 在登录时生效，是因为 PAM 的 pam_env 模块会在会话建立阶段读取它并注入环境变
+    > 量。
+
+    > [!TIP] 
+    >
+    > /etc/environment 写 KEY=VALUE，影响登录会话和 GUI；~/.bashrc 写 export
+    > ...，只影响当前用户的 Bash 终端。Fcitx 这类输入法变量应放前者或
+    > environment.d，不要只放 .bashrc。
 
 ### 🚀 第三步：在 Fcitx5 中添加 Rime
 
@@ -88,6 +108,19 @@ Ubuntu 默认使用 IBus，需要将其切换到 Fcitx5，并正确设置环境�
 4. 将 Rime 移动到列表顶部，使其成为默认的中文输入法。
 
 ### ⚠️ 常见问题与解决
+
+安装 Fcitx 5 后并没有自动添加到开机自启动中，每次开机后需要手动在应用程序中找到
+并启动，这里推荐使用 Tweaks 进行管理。你可以在「终端」执行
+  
+  ```bash
+  sudo apt install gnome-tweaks
+  ```
+此条命令进行安装。并在 Tweaks 中将 Fcitx 5 添加到「开机启动程序」
+列表中即可。
+
+创建开机自启后，会在`~/.config/autostart`目录生成一个 `.desktop` 文件
+
+<!-- TODO: 需要把Ubuntu安装Fcitx5内容，合并在一起 -->
 
 * __Fcitx5 无法开机自启__：在 Ubuntu（尤其是 GNOME）上，Fcitx5 有时不会自动启
   动。你可以手动创建一个自启动条目：
@@ -165,10 +198,15 @@ sudo apt install gnome-shell-extension-manager
 系统设置
 ---
 
-在`语言支持`中，将键盘输入法系统选为fcitx5，实现默认。
+设置「语言支持」->「区域与语言」界面选择“汉语/Fcitx5”，并且 __应用到整个系统__
 
 <img alt="语言设置" height="100" src="./imgs/language-settings.png">
 
-再次开机后将看到图示，如果不存在，可以手动点击选择启用即可。
+<u>GNOME 顶栏（GNOME Shell Top Bar）</u>再次开机后将看到图标，推荐选择“雾凇拼音”
 
 <img alt="Fcitx5设置" height="100" src="./imgs/input.png">
+
+参考文档：
+---
+- Fcitx5：<https://fcitx-im.org/wiki/Fcitx_5/zh-cn>
+- Input Method Panel：<https://extensions.gnome.org/extension/261/kimpanel/>
